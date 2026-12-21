@@ -1,0 +1,12 @@
+{
+  "name": "Protogen OS",
+  "version": "2026.12.13-test24",
+  "new_install_prompt_erase": false,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [{ "path": "protogen-os-2026.12.13-test24.bin", "offset": 0 }]
+    }
+  ]
+}

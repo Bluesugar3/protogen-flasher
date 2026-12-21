@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Protogen OS</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 18px 48px; color: #1b1f2a; }
+  h1 { font-size: 1.6em; margin: 0 0 4px; }
+  .ver { color: #667; margin: 0 0 20px; }
+  .warn { background: #fff4e0; border-left: 4px solid #f0a020; padding: 10px 14px; margin: 16px 0; }
+  .install { text-align: center; margin: 22px 0; }
+  .install button { font: inherit; font-size: 1.2em; font-weight: 600; padding: 14px 40px; border: 0; border-radius: 10px; background: #1d4ed8; color: #fff; cursor: pointer; }
+  .install button:hover { background: #1e40af; }
+  .bad { display: block; background: #fde8e8; padding: 10px 14px; border-radius: 8px; }
+  ol li, ul li { margin: 6px 0; }
+  h2 { font-size: 1.15em; margin-top: 28px; }
+  code { background: #eef; padding: 1px 5px; border-radius: 4px; }
+  footer { margin-top: 36px; font-size: 0.85em; color: #667; }
+</style>
+</head>
+<body>
+<h1>Install Protogen OS</h1>
+<p class="ver">Version 2026.12.13-test24, for the Adafruit MatrixPortal S3</p>
+
+<p>You need a <b>computer</b> (Windows, Mac or Linux) with <b>Chrome or Edge</b>, and a USB-C cable that carries data. Phones, Safari and Firefox do not work. Nothing gets downloaded or installed on your computer.</p>
+
+<div class="warn"><b>This wipes the board.</b> Settings, the WiFi name and password, favourites and your own pictures are erased. The built-in faces come back.</div>
+
+<ol>
+  <li>Plug the board into the computer.</li>
+  <li>Click <b>Install</b> below.</li>
+  <li>Pick the board in the list (it is usually called <b>USB JTAG/serial debug unit</b>) and click <b>Connect</b>.</li>
+  <li>Click <b>Install Protogen OS</b>, then <b>Install</b>.</li>
+  <li>Wait until it says the installation is complete (about 2 minutes). Do not unplug the board while it works.</li>
+  <li>Unplug the board and plug it back in. The face comes on after a few seconds.</li>
+</ol>
+
+<div class="install">
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Install</button>
+    <span slot="unsupported" class="bad">This browser cannot install. Open this page in Chrome or Edge on a computer.</span>
+    <span slot="not-allowed" class="bad">This page must be opened over https.</span>
+  </esp-web-install-button>
+</div>
+
+<h2>If it does not work</h2>
+<ul>
+  <li><b>No board in the list, or it fails to connect:</b> hold the <b>BOOT</b> button on the board, tap <b>RESET</b>, let go of BOOT, then click Install again. When it is done, press RESET once.</li>
+  <li><b>Still nothing:</b> try another USB cable (many only charge) or another USB port.</li>
+  <li><b>Windows asks for a driver:</b> it should not. Windows 10 and 11 have it built in. Update Windows if the board does not show up.</li>
+</ul>
+
+<h2>After installing</h2>
+<ol>
+  <li>On your phone, join the WiFi called <b>Protogen OS</b>. It has no password.</li>
+  <li>The control page opens by itself. If it does not, open <code>198.18.0.1</code> in your phone's browser. On Android, turn mobile data off first.</li>
+  <li>Setup asks for a name and a password for your proto's WiFi. You can keep the name.</li>
+</ol>
+
+<footer>Protogen OS is based on LumiFur Controller by Stefan Ritchie, BSD 3-Clause License: <a href="LICENSE.txt">LICENSE.txt</a>. Installer: ESP Web Tools.</footer>
+</body>
+</html>
